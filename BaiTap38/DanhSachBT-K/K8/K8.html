@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K8 - Tính chỉ số BMI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tính chỉ số BMI</h1>
+
+        <p>Nhập cân nặng (kg):</p>
+        <input type="number" id="weight" placeholder="Ví dụ: 60">
+
+        <p>Nhập chiều cao (m):</p>
+        <input type="number" id="height" step="0.01" placeholder="Ví dụ: 1.65">
+
+        <br>
+
+        <button onclick="calculateBMI()">Tính BMI</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            let weight = Number(document.getElementById("weight").value);
+            let height = Number(document.getElementById("height").value);
+
+            let result = document.getElementById("result");
+
+            if (weight <= 0 || height <= 0 ||
+                document.getElementById("weight").value === "" ||
+                document.getElementById("height").value === "") {
+
+                result.innerHTML = "Vui lòng nhập cân nặng và chiều cao hợp lệ!";
+                return;
+            }
+
+            let bmi = weight / (height * height);
+            let classification = "";
+
+            if (bmi < 18.5) {
+                classification = "Thiếu cân";
+            } else if (bmi < 25) {
+                classification = "Bình thường";
+            } else {
+                classification = "Thừa cân";
+            }
+
+            result.innerHTML =
+                "Chỉ số BMI: " + bmi.toFixed(2) +
+                "<br>Phân loại: " + classification;
+        }
+    </script>
+
+</body>
+</html>

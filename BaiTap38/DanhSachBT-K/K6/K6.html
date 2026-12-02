@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K6 - Xử lý sự kiện bàn phím</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .area {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            background-color: white;
+            border: 2px dashed #aaa;
+            border-radius: 10px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #box {
+            width: 80px;
+            height: 80px;
+            background-color: #007bff;
+            border-radius: 10px;
+            position: absolute;
+            left: 50%;
+            top: 150px;
+            transform: translateX(-50%);
+            transition: top 0.1s;
+        }
+
+        .guide {
+            color: #555;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Xử lý sự kiện bàn phím</h1>
+
+    <p class="guide">
+        Sử dụng phím mũi tên LÊN và XUỐNG để di chuyển khối màu xanh.
+    </p>
+
+    <div class="area" id="area">
+        <div id="box"></div>
+    </div>
+
+    <script>
+        let box = document.getElementById("box");
+        let position = 150;
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "ArrowUp") {
+                position -= 20;
+            }
+
+            if (event.key === "ArrowDown") {
+                position += 20;
+            }
+
+            // Giới hạn vị trí trong khu vực
+            position = Math.max(0, Math.min(position, 320));
+
+            box.style.top = position + "px";
+        });
+    </script>
+
+</body>
+</html>

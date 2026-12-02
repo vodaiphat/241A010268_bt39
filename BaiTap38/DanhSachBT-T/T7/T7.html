@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T7 - Tính tổng mảng</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f4f8;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 24px;
+            color: #007bff;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tính tổng mảng</h1>
+
+        <p>Mảng số: [1, 5, 10, 2]</p>
+
+        <button onclick="calculateSum()">Tính tổng</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateSum() {
+            let numbers = [1, 5, 10, 2];
+
+            let sum = 0;
+
+            for (let i = 0; i < numbers.length; i++) {
+                sum += numbers[i];
+            }
+
+            document.getElementById("result").innerText =
+                "Tổng = " + sum;
+        }
+    </script>
+
+</body>
+</html>

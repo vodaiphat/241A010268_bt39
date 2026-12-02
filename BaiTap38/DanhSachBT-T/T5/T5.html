@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T5 - Đồng hồ đếm ngược</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f4f8;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #countdown {
+            font-size: 70px;
+            color: #007bff;
+            margin: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Đồng hồ đếm ngược</h1>
+
+    <div id="countdown">10</div>
+
+    <button onclick="startCountdown()">Bắt đầu</button>
+
+    <script>
+        let timeLeft = 10;
+        let timer;
+
+        function startCountdown() {
+            clearInterval(timer);
+
+            timeLeft = 10;
+            document.getElementById("countdown").innerText = timeLeft;
+
+            timer = setInterval(function() {
+                timeLeft--;
+
+                document.getElementById("countdown").innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Đã hết thời gian!");
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K7 - Parallax Scrolling</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .parallax {
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: -150px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 300px);
+            background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .content {
+            padding: 60px 20px;
+            text-align: center;
+            min-height: 350px;
+            background-color: #f0f4f8;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .parallax h1 {
+            text-shadow: 2px 2px 5px black;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="parallax" id="parallax">
+        <div class="parallax-bg" id="background"></div>
+
+        <div>
+            <h1>Hiệu ứng Parallax Scrolling</h1>
+            <p>Hãy cuộn trang xuống để trải nghiệm hiệu ứng!</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>Giới thiệu hiệu ứng Parallax</h2>
+
+        <p>
+            Parallax Scrolling là hiệu ứng cuộn trang
+            trong đó hình nền di chuyển với tốc độ
+            khác với nội dung phía trước.
+        </p>
+
+        <p>
+            Hiệu ứng này giúp website trở nên sinh động,
+            đẹp mắt và tạo cảm giác có chiều sâu.
+        </p>
+    </section>
+
+    <section class="parallax" id="parallax2">
+        <div class="parallax-bg" id="background2"></div>
+
+        <div>
+            <h1>Khám phá thiên nhiên</h1>
+            <p>Hình nền di chuyển chậm hơn nội dung</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>Hoàn thành bài tập K7</h2>
+        <p>
+            Bạn đã trải nghiệm hiệu ứng Parallax Scrolling
+            bằng JavaScript.
+        </p>
+    </section>
+
+    <script>
+        let background = document.getElementById("background");
+        let background2 = document.getElementById("background2");
+
+        window.addEventListener("scroll", function() {
+
+            let scrollPosition = window.scrollY;
+
+            let section1 = document.getElementById("parallax");
+            let section2 = document.getElementById("parallax2");
+
+            let offset1 = (scrollPosition - section1.offsetTop) * 0.4;
+            let offset2 = (scrollPosition - section2.offsetTop) * 0.4;
+
+            background.style.transform =
+                "translateY(" + offset1 + "px)";
+
+            background2.style.transform =
+                "translateY(" + offset2 + "px)";
+        });
+    </script>
+
+</body>
+</html>

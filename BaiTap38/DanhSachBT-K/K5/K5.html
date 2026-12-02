@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K5 - Kéo thả</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .area {
+            width: 100%;
+            height: 450px;
+            background-color: white;
+            border: 2px dashed #aaa;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #dragBox {
+            width: 120px;
+            height: 120px;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            position: absolute;
+            left: 30px;
+            top: 30px;
+            cursor: grab;
+            user-select: none;
+        }
+
+        #dragBox:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bài tập kéo thả (Drag and Drop)</h1>
+    <p>Nhấn giữ chuột vào ô màu xanh và kéo đến vị trí bất kỳ.</p>
+
+    <div class="area" id="area">
+        <div id="dragBox">Kéo tôi!</div>
+    </div>
+
+    <script>
+        let box = document.getElementById("dragBox");
+        let area = document.getElementById("area");
+
+        let isDragging = false;
+        let offsetX, offsetY;
+
+        // Khi nhấn chuột
+        box.addEventListener("mousedown", function(e) {
+            isDragging = true;
+
+            let rect = box.getBoundingClientRect();
+
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+        });
+
+        // Khi di chuyển chuột
+        document.addEventListener("mousemove", function(e) {
+            if (isDragging) {
+                let areaRect = area.getBoundingClientRect();
+
+                let x = e.clientX - areaRect.left - offsetX;
+                let y = e.clientY - areaRect.top - offsetY;
+
+                // Giới hạn trong khu vực kéo thả
+                x = Math.max(0, Math.min(x, area.clientWidth - box.offsetWidth));
+                y = Math.max(0, Math.min(y, area.clientHeight - box.offsetHeight));
+
+                box.style.left = x + "px";
+                box.style.top = y + "px";
+            }
+        });
+
+        // Khi thả chuột
+        document.addEventListener("mouseup", function() {
+            isDragging = false;
+        });
+    </script>
+
+</body>
+</html>

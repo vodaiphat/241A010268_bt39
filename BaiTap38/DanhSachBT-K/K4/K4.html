@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K4 - Phân trang danh sách</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #list {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .item {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        .pagination button {
+            padding: 10px 15px;
+            margin: 4px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ddd;
+            cursor: pointer;
+        }
+
+        .pagination button.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .pagination button:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        #pageInfo {
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Phân trang danh sách</h1>
+
+        <div id="list"></div>
+
+        <div class="pagination" id="pagination"></div>
+
+        <p id="pageInfo"></p>
+    </div>
+
+    <script>
+        let items = [];
+
+        // Tạo danh sách 50 mục
+        for (let i = 1; i <= 50; i++) {
+            items.push("Mục " + i);
+        }
+
+        let currentPage = 1;
+        let itemsPerPage = 10;
+
+        function displayList() {
+            let list = document.getElementById("list");
+            let pagination = document.getElementById("pagination");
+
+            list.innerHTML = "";
+            pagination.innerHTML = "";
+
+            // Xác định vị trí các mục cần hiển thị
+            let start = (currentPage - 1) * itemsPerPage;
+            let end = start + itemsPerPage;
+
+            // Hiển thị 10 mục của trang hiện tại
+            let currentItems = items.slice(start, end);
+
+            currentItems.forEach(function(item) {
+                list.innerHTML +=
+                    '<div class="item">' + item + '</div>';
+            });
+
+            // Tính tổng số trang
+            let totalPages = Math.ceil(items.length / itemsPerPage);
+
+            // Tạo các nút phân trang
+            for (let i = 1; i <= totalPages; i++) {
+                let button = document.createElement("button");
+
+                button.innerText = i;
+
+                if (i === currentPage) {
+                    button.classList.add("active");
+                }
+
+                button.onclick = function() {
+                    currentPage = i;
+                    displayList();
+                };
+
+                pagination.appendChild(button);
+            }
+
+            document.getElementById("pageInfo").innerText =
+                "Trang " + currentPage + " / " + totalPages;
+        }
+
+        // Hiển thị trang đầu tiên
+        displayList();
+    </script>
+
+</body>
+</html>

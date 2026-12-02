@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T8 - Bảng cửu chương</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background-color: #f0f4f8;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #result {
+            text-align: left;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-top: 20px;
+            padding-left: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Bảng cửu chương 7</h1>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let number = 7;
+        let result = "";
+
+        for (let i = 1; i <= 10; i++) {
+            result += number + " x " + i + " = " + (number * i) + "<br>";
+        }
+
+        document.getElementById("result").innerHTML = result;
+    </script>
+
+</body>
+</html>

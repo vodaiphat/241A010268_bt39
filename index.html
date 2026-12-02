@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Movie Discovery App - Khám phá những bộ phim thú vị.">
+  <title>Movie Discovery App</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">▶</span> Movie<span>Discover</span></a>
+    <div class="top-actions"><a class="student-link" href="bt38.html">Bài tập 38</a><a class="student-link" href="bt37.html">Kết quả bài 37</a>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển chế độ sáng tối">☾ <span>Giao diện</span></button></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="side-heading"><div><p class="eyebrow">KHÁM PHÁ</p><h2>Bộ lọc phim</h2></div><button id="clearFilters" class="clear-btn" type="button">Xóa lọc</button></div>
+      <label class="search-label" for="searchInput">Tìm tên phim</label><div class="search-box"><span>⌕</span><input id="searchInput" type="text" placeholder="Nhập tên phim..."></div>
+      <div class="filter-section"><h3>Thể loại</h3><div id="genreFilters" class="genre-list"></div></div>
+      <div class="sidebar-note"><span>✦</span><p>Khám phá bộ phim phù hợp với sở thích của bạn.</p></div>
+    </aside>
+    <main class="main-content"><section class="welcome"><div><p class="eyebrow">GÓC ĐIỆN ẢNH CỦA BẠN</p><h1>Khám phá phim <span>hay</span></h1><p class="welcome-desc">Tìm kiếm câu chuyện tiếp theo khiến bạn say mê.</p></div><div class="film-icon">▣</div></section>
+      <div class="results-heading"><div><h2>Tất cả phim</h2><p id="resultCount">Đang tải danh sách...</p></div><span class="sort-label">MOVIE COLLECTION</span></div>
+      <section id="movieGrid" class="movie-grid" aria-live="polite"></section>
+      <div id="emptyState" class="empty-state" hidden><div>⌕</div><h3>Không tìm thấy phim phù hợp</h3><p>Thử thay đổi từ khóa hoặc bỏ bớt bộ lọc nhé.</p></div>
+    </main>
+  </div>
+  <div id="movieModal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close="true"></div><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="closeModal" class="modal-close" type="button" aria-label="Đóng">×</button><img id="modalPoster" class="modal-poster" src="" alt="Poster phim"><div class="modal-info"><p class="eyebrow">THÔNG TIN PHIM</p><h2 id="modalTitle"></h2><p id="modalMeta" class="modal-meta"></p><p id="modalDescription" class="modal-description"></p><div class="detail-line"><strong>Đạo diễn</strong><span id="modalDirector"></span></div><div class="detail-line"><strong>Diễn viên</strong><span id="modalCast"></span></div><div class="detail-line"><strong>Thể loại</strong><span id="modalGenres"></span></div></div></section></div>
+  <footer class="footer">© 2026 Movie Discovery App · Bài thi thực hành Lập trình Web</footer>
+  <script src="js/app.js"></script>
+</body></html>
